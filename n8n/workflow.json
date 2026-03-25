@@ -1,0 +1,155 @@
+{
+  "name": "Catering Tasting — WhatsApp Notifications",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "catering-tasting",
+        "responseMode": "onReceived",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "catering-tasting-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format WhatsApp message for CLIENT\nconst data = $input.first().json;\nconst client = data.client;\nconst sel = data.selections;\nconst mentiuni = data.mentiuni || '';\n\nfunction formatDate(dateStr) {\n  if (!dateStr) return '';\n  try {\n    const d = new Date(dateStr);\n    return d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });\n  } catch(e) { return dateStr; }\n}\n\nconst subs = [];\n['gustare', 'sarmale', 'felPrincipal'].forEach(key => {\n  const s = sel[key];\n  if (s && s.substitutions && s.substitutions.length > 0) {\n    s.substitutions.forEach(sub => {\n      subs.push(`  • ${sub.original} → ${sub.replacement}`);\n    });\n  }\n});\n\nlet msg = `Bună ziua, ${client.prenume}! 🎉\\n\\n`;\nmsg += `Vă mulțumim că v-ați ales preferințele pentru degustarea evenimentului dumneavoastră (${client.tipEveniment}, ${formatDate(client.dataEveniment)}).\\n\\n`;\nmsg += `Selecția dumneavoastră:\\n`;\nmsg += `🍽 Aperitiv: ${sel.gustare?.variantaName || 'Nespecificat'}\\n`;\nmsg += `🥘 Sarmale: ${sel.sarmale?.variantaName || 'Nespecificat'}\\n`;\nmsg += `🥩 Fel principal: ${sel.felPrincipal?.variantaName || 'Nespecificat'}\\n`;\n\nif (subs.length > 0) {\n  msg += `\\nModificări dorite:\\n${subs.join('\\n')}\\n`;\n}\n\nif (mentiuni && mentiuni.trim()) {\n  msg += `\\nMențiuni: ${mentiuni.trim()}\\n`;\n}\n\nmsg += `\\nVă vom contacta curând pentru a stabili data degustării!\\nCu drag, ${$env.COMPANY_NAME || 'WeDoWow Events'}`;\n\nreturn [{ json: { message: msg, to: client.telefon } }];"
+      },
+      "id": "node-format-client",
+      "name": "Format Mesaj Client",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format WhatsApp message for ORGANIZER\nconst data = $node['Webhook'].json;\nconst client = data.client;\nconst sel = data.selections;\nconst answers = data.questionnaireAnswers || {};\nconst mentiuni = data.mentiuni || '';\n\nfunction formatDate(dateStr) {\n  if (!dateStr) return '';\n  try {\n    const d = new Date(dateStr);\n    return d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });\n  } catch(e) { return dateStr; }\n}\n\nfunction formatItems(sel) {\n  if (!sel || !sel.items) return '';\n  return sel.items.map(i => `  • ${i}`).join('\\n');\n}\n\nfunction formatSubs(sel) {\n  if (!sel || !sel.substitutions || sel.substitutions.length === 0) return '';\n  return '\\n  ★ Modificări solicitate:\\n' + sel.substitutions.map(s => `    - ${s.original} → ${s.replacement}`).join('\\n');\n}\n\nconst sep = '━'.repeat(18);\n\nlet msg = `📋 SELECȚIE NOUĂ DEGUSTARE\\n\\n`;\nmsg += `Client: ${client.nume} ${client.prenume}\\n`;\nmsg += `Telefon: ${client.telefon}\\n`;\nmsg += `Eveniment: ${client.tipEveniment} — ${formatDate(client.dataEveniment)}\\n\\n`;\nmsg += `SELECȚII:\\n${sep}\\n`;\n\nmsg += `🍽 Aperitiv: ${sel.gustare?.variantaName || 'Nespecificat'}\\n`;\nmsg += formatItems(sel.gustare);\nmsg += formatSubs(sel.gustare);\nmsg += `\\n\\n`;\n\nmsg += `🥘 Sarmale: ${sel.sarmale?.variantaName || 'Nespecificat'}\\n`;\nmsg += formatItems(sel.sarmale);\nmsg += formatSubs(sel.sarmale);\nmsg += `\\n\\n`;\n\nmsg += `🥩 Fel principal: ${sel.felPrincipal?.variantaName || 'Nespecificat'}\\n`;\nmsg += formatItems(sel.felPrincipal);\nmsg += formatSubs(sel.felPrincipal);\nmsg += `\\n${sep}\\n\\n`;\n\nif (mentiuni && mentiuni.trim()) {\n  msg += `💬 Mențiuni client:\\n${mentiuni.trim()}\\n\\n`;\n}\n\nmsg += `📊 Răspunsuri chestionar:\\n`;\nif (answers.preferintaCarne) msg += `- Carne preferată: ${Array.isArray(answers.preferintaCarne) ? answers.preferintaCarne.join(', ') : answers.preferintaCarne}\\n`;\nif (answers.stilCulinar) msg += `- Stil culinar: ${answers.stilCulinar}\\n`;\nif (answers.garnituri) msg += `- Garnituri: ${answers.garnituri}\\n`;\nif (answers.sofisticare) msg += `- Sofisticare: ${answers.sofisticare}\\n`;\nif (answers.alergii && answers.alergii.length > 0) msg += `- Alergii: ${answers.alergii.join(', ')}\\n`;\nif (answers.tolerantaPicant) msg += `- Toleranță picant: ${answers.tolerantaPicant}\\n`;\nif (answers.preferintaAperitiv) msg += `- Preferință aperitiv: ${answers.preferintaAperitiv}\\n`;\n\nreturn [{ json: { message: msg, to: $env.ORGANIZER_PHONE } }];"
+      },
+      "id": "node-format-organizer",
+      "name": "Format Mesaj Organizator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.wasender.net/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.WASENDER_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "to",
+              "value": "={{$json.to}}"
+            },
+            {
+              "name": "type",
+              "value": "text"
+            },
+            {
+              "name": "text",
+              "value": "={{$json.message}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-wa-client",
+      "name": "WhatsApp → Client",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.wasender.net/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.WASENDER_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "to",
+              "value": "={{$json.to}}"
+            },
+            {
+              "name": "type",
+              "value": "text"
+            },
+            {
+              "name": "text",
+              "value": "={{$json.message}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-wa-organizer",
+      "name": "WhatsApp → Organizator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 420]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          { "node": "Format Mesaj Client", "type": "main", "index": 0 },
+          { "node": "Format Mesaj Organizator", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Format Mesaj Client": {
+      "main": [
+        [{ "node": "WhatsApp → Client", "type": "main", "index": 0 }]
+      ]
+    },
+    "Format Mesaj Organizator": {
+      "main": [
+        [{ "node": "WhatsApp → Organizator", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.0.0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "catering-tasting-workflow"
+  },
+  "id": "catering-tasting-v1",
+  "tags": ["catering", "whatsapp", "events"]
+}

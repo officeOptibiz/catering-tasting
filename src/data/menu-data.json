@@ -1,0 +1,335 @@
+{
+  "categories": [
+    {
+      "id": "gustari",
+      "name": "Aperitiv / Gustare",
+      "description": "Platou de gustari servit la masa",
+      "variants": [
+        {
+          "id": "gustare-1",
+          "name": "Gustare - Varianta I",
+          "image": "/images/gustari/varianta-1.svg",
+          "items": [
+            "Cuib de salinate cu salata de cruditati cu crema de branza fina (75 g/buc)",
+            "Mini borcanel cu pate de casa cu ou de prepelita si castraveciori (75 g/portie)",
+            "Bulgare de placinta de casa cu ciuperci, jambon si ceapa verde (85 g/portie)",
+            "Cosulet crocant cu specialitati marinate crocante (50 g/portie)",
+            "Grilaj de dulceata de ardei iute/de portocale cu ghimbir (50 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-2",
+          "name": "Gustare - Varianta II",
+          "image": "/images/gustari/varianta-2.svg",
+          "items": [
+            "Cuib de jambon de curcan cu salata a la rousse (75 g/buc)",
+            "Mini borcanel cu icre de casa cu ceapa fin tocata si rosioare cherry (75 g/portie)",
+            "Rulada de casa cu pate de casa, ou si castraveciori (75 g/portie)",
+            "Cuib de branzeturi grase si afumate asortate (75 g/portie)",
+            "Rulou cu tije de legume (75 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-3",
+          "name": "Gustare - Varianta III",
+          "image": "/images/gustari/varianta-3.svg",
+          "items": [
+            "Rulada de somon cu unt aromat si ierburi (75 g/portie)",
+            "Cosulet crocant cu icre de crap (50 g/portie)",
+            "Bulgare de carne, asezonat cu cascaval si ou (75 g/buc)",
+            "Mini dobos cu cascaval afumat, crusta de krantz si nuca (50 g/portie)",
+            "Bulgare de burduf cu crusta speciala si mini-medalion de mamaliguta grill (50 g/25 g/portie)",
+            "Barcuta de ardei gras verde cu cruditati de sezon: apio, castravete, ceapa verde, masline verzi (100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-4",
+          "name": "Gustare - Varianta IV",
+          "image": "/images/gustari/varianta-4.svg",
+          "items": [
+            "Mini briosa de curcan cu verdeturi din belsug si sos de mustar (75 g/portie)",
+            "Cuib de carnuri crud uscate asortate (75 g/portie)",
+            "Rulada de cascaval cu unt aromat si ierburi (75 g/portie)",
+            "Mini borcanel cu salata de vinete cu ceapa rosie fin tocata si rosioare cherry (100 g/portie)",
+            "Choux cu cocktail de pasare (100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-5",
+          "name": "Gustare - Varianta V",
+          "image": "/images/gustari/varianta-5.svg",
+          "items": [
+            "Cuib de salinate, asezonat cu salata de cruditati (75 g/portie)",
+            "Rulou cu pasta de ciuperci cu ceapa verde in mantie de jambon (75 g/portie)",
+            "Rulada de cascaval cu unt aromat si ierburi (50 g/portie)",
+            "Cosulet crocant cu icre de stiuca (50 g/portie)",
+            "Mini borcanel pate de casa cu ou si castraveciori (75 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-6",
+          "name": "Gustare - Varianta VI",
+          "image": "/images/gustari/varianta-6.svg",
+          "items": [
+            "Rulada de somon cu unt aromat si ierburi (75 g/portie)",
+            "Cosulet crocant asezonat cu ton, ou de prepelita, icre rosii si sos special (50 g/portie)",
+            "Bulgare de carne, asezonat cu cascaval si ou (75 g/buc)",
+            "Terina de vanat, asezonata cu fructe de padure (75 g/50 g/portie) — prezentata pe bruscheta crocanta integrala",
+            "Paine asortata si minicosulet cu dulceata de ardei iute (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-7",
+          "name": "Gustare - Varianta VII",
+          "image": "/images/gustari/varianta-7.svg",
+          "items": [
+            "Chochettes cu ton, crema de sprot afumat si crevete (75 g/buc)",
+            "Barcuta cu pate de casa, dulceata de ceapa si arpagic caramelizat (100 g/portie)",
+            "Cuib italian (100 g/portie)",
+            "Rulada cu branza de capra cu taitei fini de sfecla (50 g/50 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-8",
+          "name": "Gustare - Varianta VIII",
+          "image": "/images/gustari/varianta-8.svg",
+          "items": [
+            "Chochettes cu crema de somon asezonata cu crevete crocant (75 g/portie)",
+            "Cuib de specialitati provinciale (mini frigaruii - 75 g/portie)",
+            "Mille-feuille cu terina de canar cu fructe de padure (50 g/portie)",
+            "Carrot cake sarat cu branza de capra cu rodie (75 g/portie)",
+            "Paine asortata si mini cosulet cu dulceata de fructe de padure (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "gustare-9",
+          "name": "Gustare - Varianta IX",
+          "image": "/images/gustari/varianta-9.svg",
+          "items": [
+            "Dobos macarons cu lipie, branza fina si somon fume (50 g/portie)",
+            "Cosulet crocant de lipie, asezonat cu pastrama de peste, ou de prepelita si sos cremos acrisor (50 g/portie)",
+            "Bulgare crocant cu carrot cake, cu branza de capra si crusta speciala (50 g/portie)",
+            "Mini-medalion de mamaliguta grill, asezonat cu branza prajita, dulceata de ceapa si morcov caramelizat (100 g/portie)",
+            "Rulou de zucchini grill asezonat cu curcan cu telina (50 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        }
+      ]
+    },
+    {
+      "id": "sarmale",
+      "name": "Sarmale",
+      "description": "Preparat intermediar traditional",
+      "variants": [
+        {
+          "id": "sarmale-1",
+          "name": "Sarmale - Varianta I",
+          "image": "/images/sarmale/varianta-1.svg",
+          "items": [
+            "Sarmalute de curcan, in foi de varza asezonate cu mamaliguta, smantana si ardei iute (4 buc/150 g/50 g/1 buc/portie)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "sarmale-2",
+          "name": "Sarmale - Varianta II",
+          "image": "/images/sarmale/varianta-2.svg",
+          "items": [
+            "Duo de sarmalute in foi de varza si in foi de vita, asezonate cu mamaliguta, smantana si ardei iute (2/2 buc/150 g/50 g/1 buc/portie)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "sarmale-3",
+          "name": "Sarmale - Varianta III",
+          "image": "/images/sarmale/varianta-3.svg",
+          "items": [
+            "Sarmalute in foi de varza invelit in crusta de jambon, asezonate cu mamaliguta, smantana si ardei iute (4 buc/150 g/50 g/1 buc/portie)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "sarmale-4",
+          "name": "Sarmale - Varianta IV",
+          "image": "/images/sarmale/varianta-4.svg",
+          "items": [
+            "Portofel de varza cu carne de porc si afumatura, asezonata cu mamaliguta zdrobita, rosii coapte, smantana si ardei iute (200 g/150 g/50 g/50 g/1 buc/portie)"
+          ],
+          "substitutions": []
+        }
+      ]
+    },
+    {
+      "id": "fel-principal",
+      "name": "Fel Principal",
+      "description": "Preparat de baza",
+      "variants": [
+        {
+          "id": "fel-principal-1",
+          "name": "Fel Principal - Varianta I",
+          "image": "/images/fel-principal/varianta-1.svg",
+          "items": [
+            "Portofel de pui cu blue cheese, asezonat cu sos cald de blue cheese cu nuci si briosa cremoasa de cartofi (150 g/100 g/200 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-2",
+          "name": "Fel Principal - Varianta II",
+          "image": "/images/fel-principal/varianta-2.svg",
+          "items": [
+            "Rulou de pui Kievskaia umplut cu crema de unt cu marar, asezonat cu cartofi imprastiati cu ingrediente alese si dulceata de ardei iute (150 g/200 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-3",
+          "name": "Fel Principal - Varianta III",
+          "image": "/images/fel-principal/varianta-3.svg",
+          "items": [
+            "Rulou de pui Padurar umplut cu ciuperci si cascaval, asezonat cu cartofi imprastiati cu ingrediente alese si dulceata de ardei iute (150 g/200 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-4",
+          "name": "Fel Principal - Varianta IV",
+          "image": "/images/fel-principal/varianta-4.svg",
+          "items": [
+            "Briosa de curcan umplut cu ciuperci, cascaval afumat, migdale si crusta de fistic, asezonat cu spanac cremos cu bacon (150 g/200 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-5",
+          "name": "Fel Principal - Varianta V",
+          "image": "/images/fel-principal/varianta-5.svg",
+          "items": [
+            "Carpaccio de curcan, asezonat cu dressing de kefir cu ulei verde, medalion de broccoli si morcovi caramelizati (150 g/100 g/100 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-6",
+          "name": "Fel Principal - Varianta VI",
+          "image": "/images/fel-principal/varianta-6.svg",
+          "items": [
+            "Rulou fraged din ceafa de porc, asezonata cu butoias de cartofi si ardei copt cu dulceata de ardei iute (150 g/150 g/100 g/50 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-7",
+          "name": "Fel Principal - Varianta VII",
+          "image": "/images/fel-principal/varianta-7.svg",
+          "items": [
+            "Medalion din muschiulet de porc grill, asezonat cu pastai cu usturoi in crusta de jambon si barcuta de cartofiori cu mozzarella, rosii confiate si sos special (150 g/50 g/75 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-8",
+          "name": "Fel Principal - Varianta VIII",
+          "image": "/images/fel-principal/varianta-8.svg",
+          "items": [
+            "Pulpa de rata confiata, asezonata cu varza rosie cu mar si stafide si piure de mar cu chilli (220 g/100 g/50 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-9",
+          "name": "Fel Principal - Varianta IX",
+          "image": "/images/fel-principal/varianta-9.svg",
+          "items": [
+            "Piept de rata caramelizat, asezonat cu piure de castane si sos de cirese amare (150 g/200 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-10",
+          "name": "Fel Principal - Varianta X",
+          "image": "/images/fel-principal/varianta-10.svg",
+          "items": [
+            "Medalion de vita grill asezonat cu piure de pastarnac si sparanghel gratinat cu sos Porto (150 g/100 g/100 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-11",
+          "name": "Fel Principal - Varianta XI",
+          "image": "/images/fel-principal/varianta-11.svg",
+          "items": [
+            "Duo de butoiase de curcan si porc, garnisite cu butoias de cartofi si rondele de zucchini grill cu sos de Porto (200 g/100 g/100 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-12",
+          "name": "Fel Principal - Varianta XII",
+          "image": "/images/fel-principal/varianta-12.svg",
+          "items": [
+            "Ceafa de mangalita, asezonata cu butoias de cartofi si fideluta de ardei copt, gatit cu ingrediente alese si sos de poveste (150 g/150 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-13",
+          "name": "Fel Principal - Varianta XIII",
+          "image": "/images/fel-principal/varianta-13.svg",
+          "items": [
+            "Antricot de vita fript la jar si odihnit la fum cu aroma de whisky, asezonat cu sparanghel al dente, cartof dulce cu nuca si dulceata de ardei iute cu chilli (200 g/100 g/100 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-14",
+          "name": "Fel Principal - Varianta XIV",
+          "image": "/images/fel-principal/varianta-14.svg",
+          "items": [
+            "Mixed grill (frigaruie de curcan, muschiulet de porc si carnaciori de Plescoi), asezonat cu cartofi umpluti cu ingrediente alese si sfecla rosie gatita cu ingrediente alese (200 g/200 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        },
+        {
+          "id": "fel-principal-15",
+          "name": "Fel Principal - Varianta XV",
+          "image": "/images/fel-principal/varianta-15.svg",
+          "items": [
+            "Carpaccio de rasol alb de vita, asezonat cu dressing special, sfecla coapta si piure aerat de cartofi (150 g/100 g/100 g/100 g/portie)",
+            "Paine asortata (portii)"
+          ],
+          "substitutions": []
+        }
+      ]
+    }
+  ]
+}
