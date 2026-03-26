@@ -1,40 +1,44 @@
 'use client';
 
-const STEPS = [
-  { num: 1, label: 'Date personale' },
-  { num: 2, label: 'Preferinte' },
-  { num: 3, label: 'Recomandari' },
-  { num: 4, label: 'Rezumat' },
+const STEPS_QUESTIONNAIRE = [
+  { id: 'client', label: 'Date personale' },
+  { id: 'questionnaire', label: 'Preferințe' },
+  { id: 'recommendations', label: 'Recomandări' },
+  { id: 'review', label: 'Rezumat' },
 ];
 
-// Map internal steps to progress steps
-function getProgressStep(step) {
-  if (step <= 1) return 1;
-  if (step === 2) return 2;
-  if (step === 3 || step === 4) return 3;
-  if (step >= 5) return 4;
-  return 1;
+const STEPS_DIRECT = [
+  { id: 'client', label: 'Date personale' },
+  { id: 'fullmenu', label: 'Selectie meniu' },
+  { id: 'review', label: 'Rezumat' },
+];
+
+function getStepIndex(step, steps) {
+  // Map choice → client, fullmenu sub-steps → fullmenu
+  const normalized = step === 'choice' ? 'client' : step;
+  const idx = steps.findIndex((s) => s.id === normalized);
+  return idx === -1 ? 0 : idx;
 }
 
-export default function ProgressBar({ currentStep }) {
-  const progressStep = getProgressStep(currentStep);
-  const pct = ((progressStep - 1) / (STEPS.length - 1)) * 100;
+export default function ProgressBar({ step, flow }) {
+  const steps = flow === 'direct' ? STEPS_DIRECT : STEPS_QUESTIONNAIRE;
+  const activeIdx = getStepIndex(step, steps);
+  const pct = (activeIdx / (steps.length - 1)) * 100;
 
   return (
     <div className="w-full px-4 pt-6 pb-4">
-      {/* Bar */}
       <div className="relative h-1 bg-stone-200 rounded-full mb-4">
         <div
           className="absolute inset-y-0 left-0 bg-amber-600 rounded-full transition-all duration-500"
           style={{ width: `${pct}%` }}
         />
-        {STEPS.map((s, i) => {
-          const left = `${(i / (STEPS.length - 1)) * 100}%`;
-          const done = progressStep > s.num;
-          const active = progressStep === s.num;
+        {steps.map((s, i) => {
+          const left = `${(i / (steps.length - 1)) * 100}%`;
+          const done = activeIdx > i;
+          const active = activeIdx === i;
           return (
             <div
-              key={s.num}
+              key={s.id}
               className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2"
               style={{ left }}
             >
@@ -53,14 +57,13 @@ export default function ProgressBar({ currentStep }) {
         })}
       </div>
 
-      {/* Labels */}
       <div className="flex justify-between">
-        {STEPS.map((s) => {
-          const done = progressStep > s.num;
-          const active = progressStep === s.num;
+        {steps.map((s, i) => {
+          const done = activeIdx > i;
+          const active = activeIdx === i;
           return (
             <span
-              key={s.num}
+              key={s.id}
               className={`text-xs font-medium transition-colors duration-300
                 ${done ? 'text-amber-600' : active ? 'text-stone-900' : 'text-stone-400'}`}
             >

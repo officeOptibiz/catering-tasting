@@ -61,7 +61,7 @@ export default function Recommendations({
                 categoryLabel={CATEGORY_LABELS[id]}
                 isSelected={isSelected}
                 showSelectButton={!isSelected}
-                showFullMenuButton
+                showFullMenuButton={!isSelected}
                 onSelect={(v) => onSelect(key, v)}
                 onViewFullMenu={() => onViewFullMenu(id)}
               />

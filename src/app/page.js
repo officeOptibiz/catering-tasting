@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import ProgressBar from '../components/ProgressBar';
 import ClientForm from '../components/ClientForm';
+import MenuChoice from '../components/MenuChoice';
 import Questionnaire from '../components/Questionnaire';
 import Recommendations from '../components/Recommendations';
 import FullMenu from '../components/FullMenu';
@@ -11,36 +12,51 @@ import Confirmation from '../components/Confirmation';
 import { calculateRecommendations } from '../lib/recommendation-engine';
 import menuData from '../data/menu-data.json';
 
-// Steps: 1=ClientForm, 2=Questionnaire, 3=Recommendations, 4=FullMenu, 5=ReviewAndSubmit, 6=Confirmation
-const SHOW_PROGRESS = [1, 2, 3, 5];
+// Steps: 'client' | 'choice' | 'questionnaire' | 'recommendations' | 'fullmenu' | 'review' | 'confirmation'
+// Flow: 'questionnaire' | 'direct'
+
+const DIRECT_CATEGORY_ORDER = ['gustari', 'sarmale', 'fel-principal'];
+const SHOW_PROGRESS = ['client', 'choice', 'questionnaire', 'recommendations', 'fullmenu', 'review'];
 
 export default function Home() {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState('client');
+  const [flow, setFlow] = useState('questionnaire'); // 'questionnaire' | 'direct'
+
   const [clientData, setClientData] = useState(null);
   const [answers, setAnswers] = useState(null);
   const [recommendations, setRecommendations] = useState(null);
-  const [selections, setSelections] = useState({
-    gustare: null,
-    sarmale: null,
-    felPrincipal: null,
-  });
+  const [selections, setSelections] = useState({ gustare: null, sarmale: null, felPrincipal: null });
   const [fullMenuCategory, setFullMenuCategory] = useState(null);
+
   const [isLoading, setIsLoading] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
-  // ── Handlers ──────────────────────────────────────────────────────────────
-
+  // ── Step 1: Client form ───────────────────────────────────────────────────
   function handleClientSubmit(data) {
     setClientData(data);
-    setStep(2);
+    setStep('choice');
   }
 
+  // ── Step choice ───────────────────────────────────────────────────────────
+  function handleChooseQuestionnaire() {
+    setFlow('questionnaire');
+    setStep('questionnaire');
+  }
+
+  function handleChooseDirect() {
+    setFlow('direct');
+    setSelections({ gustare: null, sarmale: null, felPrincipal: null });
+    setFullMenuCategory(DIRECT_CATEGORY_ORDER[0]);
+    setStep('fullmenu');
+  }
+
+  // ── Questionnaire flow ────────────────────────────────────────────────────
   function handleQuestionnaireSubmit(ans) {
     setAnswers(ans);
     const recs = calculateRecommendations(ans, menuData);
     setRecommendations(recs);
     setSelections({ gustare: null, sarmale: null, felPrincipal: null });
-    setStep(3);
+    setStep('recommendations');
   }
 
   function handleSelect(categoryKey, variant) {
@@ -49,26 +65,36 @@ export default function Home() {
 
   function handleViewFullMenu(categoryId) {
     setFullMenuCategory(categoryId);
-    setStep(4);
+    setStep('fullmenu');
   }
 
+  // ── Full menu confirm ─────────────────────────────────────────────────────
   function handleFullMenuConfirm(variant) {
-    // Map categoryId → selection key
-    const keyMap = {
-      gustari: 'gustare',
-      sarmale: 'sarmale',
-      'fel-principal': 'felPrincipal',
-    };
+    const keyMap = { gustari: 'gustare', sarmale: 'sarmale', 'fel-principal': 'felPrincipal' };
     const key = keyMap[fullMenuCategory];
-    setSelections((prev) => ({ ...prev, [key]: variant }));
-    setFullMenuCategory(null);
-    setStep(3);
+    const updated = { ...selections, [key]: variant };
+    setSelections(updated);
+
+    if (flow === 'direct') {
+      // Find next unselected category in order
+      const nextCategory = DIRECT_CATEGORY_ORDER.find((catId) => {
+        const k = keyMap[catId];
+        return !updated[k];
+      });
+      if (nextCategory) {
+        setFullMenuCategory(nextCategory);
+        // stay on 'fullmenu' step
+      } else {
+        setStep('review');
+      }
+    } else {
+      // Questionnaire flow → back to recommendations
+      setFullMenuCategory(null);
+      setStep('recommendations');
+    }
   }
 
-  function handleRecommendationsContinue() {
-    setStep(5);
-  }
-
+  // ── Submit ────────────────────────────────────────────────────────────────
   async function handleSubmit(mentiuni) {
     setIsLoading(true);
     setSubmitError(null);
@@ -86,43 +112,59 @@ export default function Home() {
 
     try {
       const webhookUrl = process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL;
-      if (!webhookUrl) {
-        throw new Error('Webhook URL not configured. Set NEXT_PUBLIC_N8N_WEBHOOK_URL.');
-      }
+      if (!webhookUrl) throw new Error('Webhook URL not configured.');
       const res = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`Server error: ${res.status}`);
-      setStep(6);
+      setStep('confirmation');
     } catch (err) {
-      setSubmitError(
-        'A apărut o eroare la trimitere. Vă rugăm încercați din nou sau contactați-ne direct.'
-      );
+      setSubmitError('A apărut o eroare la trimitere. Vă rugăm încercați din nou sau contactați-ne direct.');
     } finally {
       setIsLoading(false);
     }
   }
 
-  // ── Current selection for full menu ───────────────────────────────────────
+  // ── Back handlers ─────────────────────────────────────────────────────────
+  function handleBackFromFullMenu() {
+    if (flow === 'direct') {
+      const keyMap = { gustari: 'gustare', sarmale: 'sarmale', 'fel-principal': 'felPrincipal' };
+      const currentIdx = DIRECT_CATEGORY_ORDER.indexOf(fullMenuCategory);
+      if (currentIdx > 0) {
+        // Go back to previous category
+        setFullMenuCategory(DIRECT_CATEGORY_ORDER[currentIdx - 1]);
+      } else {
+        // Back to choice
+        setStep('choice');
+      }
+    } else {
+      setFullMenuCategory(null);
+      setStep('recommendations');
+    }
+  }
 
+  // ── Current selection for full menu ───────────────────────────────────────
   function getCurrentSelectionForFullMenu() {
-    const keyMap = {
-      gustari: 'gustare',
-      sarmale: 'sarmale',
-      'fel-principal': 'felPrincipal',
-    };
+    const keyMap = { gustari: 'gustare', sarmale: 'sarmale', 'fel-principal': 'felPrincipal' };
     const key = keyMap[fullMenuCategory];
     return selections[key] || recommendations?.[key] || null;
   }
 
-  // ── Render ─────────────────────────────────────────────────────────────────
+  // ── Direct menu label ─────────────────────────────────────────────────────
+  function getDirectMenuTitle() {
+    const labels = { gustari: 'Aperitiv / Gustare', sarmale: 'Sarmale', 'fel-principal': 'Fel Principal' };
+    const idx = DIRECT_CATEGORY_ORDER.indexOf(fullMenuCategory);
+    return { label: labels[fullMenuCategory], step: idx + 1, total: DIRECT_CATEGORY_ORDER.length };
+  }
 
+  // ── Render ────────────────────────────────────────────────────────────────
   return (
     <main className="min-h-screen bg-stone-50">
       <div className="max-w-lg mx-auto bg-white min-h-screen flex flex-col shadow-xl">
-        {/* Logo bar */}
+
+        {/* Logo */}
         <header className="flex items-center justify-center pt-8 pb-2 px-4">
           <div className="flex flex-col items-center">
             <div className="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center mb-2">
@@ -134,57 +176,71 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Progress bar (not on full menu or confirmation) */}
-        {SHOW_PROGRESS.includes(step) && <ProgressBar currentStep={step} />}
+        {/* Progress bar */}
+        {SHOW_PROGRESS.includes(step) && step !== 'confirmation' && (
+          <ProgressBar step={step} flow={flow} />
+        )}
 
         {/* Content */}
         <div className="flex-1 pb-8">
-          {step === 1 && (
+
+          {step === 'client' && (
             <ClientForm onSubmit={handleClientSubmit} />
           )}
 
-          {step === 2 && (
-            <Questionnaire
-              onSubmit={handleQuestionnaireSubmit}
-              onBack={() => setStep(1)}
+          {step === 'choice' && (
+            <MenuChoice
+              clientData={clientData}
+              onChooseQuestionnaire={handleChooseQuestionnaire}
+              onChooseDirect={handleChooseDirect}
             />
           )}
 
-          {step === 3 && recommendations && (
+          {step === 'questionnaire' && (
+            <Questionnaire
+              onSubmit={handleQuestionnaireSubmit}
+              onBack={() => setStep('choice')}
+            />
+          )}
+
+          {step === 'recommendations' && recommendations && (
             <Recommendations
               recommendations={recommendations}
               selections={selections}
               onSelect={handleSelect}
               onViewFullMenu={handleViewFullMenu}
-              onContinue={handleRecommendationsContinue}
-              onBack={() => setStep(2)}
+              onContinue={() => setStep('review')}
+              onBack={() => setStep('questionnaire')}
             />
           )}
 
-          {step === 4 && fullMenuCategory && (
+          {step === 'fullmenu' && fullMenuCategory && (
             <FullMenu
               categoryId={fullMenuCategory}
               menuData={menuData}
               currentSelection={getCurrentSelectionForFullMenu()}
               onConfirm={handleFullMenuConfirm}
-              onBack={() => setStep(3)}
+              onBack={handleBackFromFullMenu}
+              directMode={flow === 'direct'}
+              directStep={flow === 'direct' ? getDirectMenuTitle() : null}
             />
           )}
 
-          {step === 5 && (
+          {step === 'review' && (
             <ReviewAndSubmit
               clientData={clientData}
               selections={selections}
               onSubmit={handleSubmit}
-              onBack={() => setStep(3)}
+              onBack={() => flow === 'direct' ? setStep('fullmenu') : setStep('recommendations')}
               isLoading={isLoading}
               error={submitError}
             />
           )}
 
-          {step === 6 && (
+          {step === 'confirmation' && (
             <Confirmation clientData={clientData} />
           )}
+
         </div>
       </div>
     </main>

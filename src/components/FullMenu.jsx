@@ -9,7 +9,7 @@ const CATEGORY_LABELS = {
   'fel-principal': 'Fel Principal',
 };
 
-export default function FullMenu({ categoryId, menuData, currentSelection, onConfirm, onBack }) {
+export default function FullMenu({ categoryId, menuData, currentSelection, onConfirm, onBack, directMode, directStep }) {
   const category = menuData.categories.find((c) => c.id === categoryId);
   const [selected, setSelected] = useState(currentSelection || null);
 
@@ -23,6 +23,8 @@ export default function FullMenu({ categoryId, menuData, currentSelection, onCon
 
   if (!category) return null;
 
+  const backLabel = directMode ? 'Înapoi' : 'Înapoi la recomandări';
+
   return (
     <div className="animate-fade-in px-4">
       {/* Header */}
@@ -35,13 +37,24 @@ export default function FullMenu({ categoryId, menuData, currentSelection, onCon
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
-          Înapoi la recomandări
+          {backLabel}
         </button>
+
+        {directMode && directStep && (
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-xs text-stone-400 font-medium">
+              Categoria {directStep.step} din {directStep.total}
+            </span>
+            <div className="flex-1 h-px bg-stone-100" />
+          </div>
+        )}
 
         <p className="text-xs text-amber-600 font-medium tracking-widest uppercase mb-1">
           {CATEGORY_LABELS[categoryId]}
         </p>
-        <h2 className="font-playfair text-2xl text-stone-900 mb-2">Meniu Complet</h2>
+        <h2 className="font-playfair text-2xl text-stone-900 mb-2">
+          {directMode ? 'Alegeți varianta' : 'Meniu Complet'}
+        </h2>
         <p className="text-stone-500 text-sm">
           Alegeți varianta preferată din toate opțiunile disponibile.
         </p>
